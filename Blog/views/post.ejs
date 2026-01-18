@@ -1,0 +1,66 @@
+<div class="header">
+  <%- include("partials/header") %>
+</div>
+
+<div class="bg-white min-h-screen py-10">
+  <div class="max-w-3xl mx-auto px-4">
+
+    <!-- Back -->
+    <a href="/" class="text-sm text-green-700 hover:underline mb-6 inline-block">
+      ← Back to Home
+    </a>
+
+    <!-- Article Box -->
+    <article class="border-2 border-green-500 rounded-md p-6">
+
+      <!-- Title -->
+      <h1 class="text-2xl font-semibold text-green-800 mb-2">
+        <%= title %>
+      </h1>
+
+      <!-- Meta -->
+      <p class="text-xs text-gray-500 mb-6">
+        Written by Anonymous · Just now
+      </p>
+
+      <!-- Content -->
+      <div class="text-sm text-gray-700 leading-relaxed whitespace-pre-wrap break-words">
+        <%= postContent %>
+      </div>
+
+      <!-- Divider -->
+      <hr class="my-6 border-green-200">
+
+      <!-- Like Section -->
+      <div class="flex items-center justify-between text-sm">
+        <div class="text-gray-600">
+          ❤️ Likes:
+          <span class="font-semibold text-green-700 likes-count" data-post-id="<%= id %>">
+            <%= typeof likes !== 'undefined' ? likes : 0 %>
+          </span>
+        </div>
+
+        <button
+          class="like-btn border border-green-600 text-green-700 px-4 py-1.5 rounded 
+                 hover:bg-green-50 transition"
+          data-post-id="<%= id %>">
+          Like
+        </button>
+      </div>
+
+    </article>
+
+    <!-- View all -->
+    <div class="mt-8 text-center">
+      <a href="/"
+         class="text-sm text-green-700 underline hover:text-green-900">
+        View all posts
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<script src="/like.js" defer></script>
+
+<%- include("partials/footer") %>
